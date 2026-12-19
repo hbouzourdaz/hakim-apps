@@ -110,6 +110,23 @@ html[data-theme=dark] .y.t{color:var(--gold)}html[data-theme=dark] .y.m{color:va
 .stars{display:flex;margin-top:16px}.stars img{width:46px;height:46px;border-radius:50%;border:3px solid var(--card);object-fit:cover;margin-inline-start:-10px;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
 .stars img:first-child{margin-inline-start:0}
 .note{margin-top:18px;text-align:center;color:var(--muted);font-size:14.5px}
+/* price & payment */
+.pay-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:20px;align-items:stretch}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.pcard .pn{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.pcard .pn img{width:40px;height:40px;border-radius:11px}
+.pcard .amt{font-size:46px;font-weight:900;line-height:1.1;color:var(--c)}.pcard .amt small{font-size:18px;color:var(--muted);font-weight:700}
+.pcard .per{color:var(--muted);font-size:14px;margin:0}
+.pcard .code{margin-top:auto;font-size:13.5px;color:var(--muted)}.pcard .code bdi{font-family:Consolas,monospace;font-weight:700;color:var(--ink)}
+.steps3{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.steps3 li{counter-increment:s;position:relative;padding-inline-start:40px;font-size:14.5px;color:var(--muted)}.steps3 li b{display:block;color:var(--ink)}
+.steps3 li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--cu),var(--gold2))}
+.rip-box{margin-top:6px;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.rip-box .lbl{font-weight:800;font-size:14px}.rip-box .num{grid-column:1/-1;direction:ltr;text-align:center;font-family:Consolas,monospace;font-weight:800;font-size:clamp(15px,4.2vw,19px);letter-spacing:1px;word-break:break-all;user-select:all}
+.rip-box button{all:unset;cursor:pointer;padding:5px 12px;border-radius:9px;font-weight:700;font-size:13px;background:var(--card2);border:1px solid var(--line)}
+.rip-box button:hover{border-color:var(--e5)}
+@media (max-width:1000px){.pay-grid{grid-template-columns:1fr 1fr}.pay-grid .pinfo{grid-column:1/-1}}
+@media (max-width:620px){.pay-grid{grid-template-columns:1fr}.cmp{overflow-x:auto}.cmp th,.cmp td{padding:9px 8px;font-size:13px}}
 /* final */
 .final{margin-top:clamp(60px,8vw,100px);text-align:center;border-radius:34px;padding:clamp(40px,6vw,64px) 20px;color:#fff;box-shadow:var(--shadow-lg);
   background:radial-gradient(circle at 20% -10%,rgba(246,196,83,.35),transparent 50%),radial-gradient(circle at 80% 110%,rgba(127,205,184,.35),transparent 50%),linear-gradient(120deg,var(--n9),#123a44 50%,var(--e9))}
@@ -118,11 +135,13 @@ html[data-theme=dark] .y.t{color:var(--gold)}html[data-theme=dark] .y.m{color:va
 .contact a{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 .contact a:hover{background:rgba(255,255,255,.18)}
 footer{padding:36px 0 44px;color:var(--muted);font-size:14px;text-align:center}
-.giant{font-family:'Thmanyah Serif Display',serif;font-weight:900;font-size:clamp(56px,10.5vw,196px);line-height:1.25;padding:0 .2em .1em;max-width:100%;overflow:visible;text-align:center;white-space:nowrap;margin-top:50px;
+.giant{font-family:'Thmanyah Serif Display',serif;font-weight:900;font-size:clamp(34px,10.5vw,196px);line-height:1.25;padding:0 .2em .1em;max-width:100%;overflow:visible;text-align:center;white-space:nowrap;margin-top:50px;
   background:linear-gradient(90deg,var(--gold2),var(--cu) 50%,var(--e5));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
 .reveal{opacity:0;translate:0 26px;transition:opacity .7s,translate .7s}.reveal.in{opacity:1;translate:0 0}
 @media (max-width:900px){.prods,.apps{grid-template-columns:1fr}.links{display:none}.nav .in > .ib{margin-inline-start:auto}.chip{display:none}
   .duo{height:auto;display:grid;gap:16px}.win{position:static;width:100%;transform:none!important}}
+.menu-btn{display:none}
+@media (max-width:900px){.menu-btn{display:grid}.nav .in > .menu-btn{margin-inline-start:0}.nav .in{flex-wrap:wrap;border-radius:26px}.nav.open .links{display:flex;order:3;flex-basis:100%;flex-direction:column;gap:2px;padding:6px 0 4px;border-top:1px solid var(--line);margin-top:4px}.nav.open .links a{padding:11px 14px;font-size:15.5px;border-radius:12px}}
 @media (max-width:560px){.wrap{width:calc(100% - 28px)}.prod{padding:26px 22px}.cmp th,.cmp td{padding:10px;font-size:13.5px}.btn{flex:1 1 100%;justify-content:center}.logos{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}.u path{stroke-dashoffset:0}}
 </style>
@@ -143,8 +162,9 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px;text-align:center}
 
 <nav class="nav"><div class="in">
   <a class="logos" href="#top"><img src="assets/img/tanqit.png" alt=""><span class="x">×</span><img src="assets/img/maslaha.png" alt=""><span style="margin-inline-start:6px">برامج المؤسسة</span></a>
-  <div class="links"><a href="#products">البرنامجان</a><a href="#compare">المقارنة</a><a href="#apps">تطبيقات التكريم</a><a href="#contact">تواصل</a></div>
+  <div class="links"><a href="#products">البرنامجان</a><a href="#compare">المقارنة</a><a href="#price">السعر والتفعيل</a><a href="#apps">تطبيقات التكريم</a><a href="#contact">تواصل</a></div>
   <button class="ib" id="theme" aria-label="الوضع الداكن"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+  <button class="ib menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
 
 <header class="hero" id="top">
@@ -183,7 +203,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px;text-align:center}
       <span class="ver" data-ver="hbouzourdaz/TanqitDesktop"></span>
     </article>
     <article class="prod m reveal">
-      <div class="top"><img src="assets/img/maslaha.png" alt=""><div><h3>مصلحة برو</h3><span class="who">للإدارة والمستشار التربوي</span></div></div>
+      <div class="top"><img src="assets/img/maslaha.png" alt=""><div><h3>مصلحة برو</h3><span class="who">للإدارة ورئيس المصلحة التربوية</span></div></div>
       <p>التسيير البيداغوجي الكامل للمؤسسة: التلاميذ، الأقسام، النتائج، الغيابات والوثائق.</p>
       <ul>
         <li><svg class="i"><use href="#i-check"/></svg>استيراد المنصة الرقمية وملفات الأساتذة ووضع النقاط في أقسامها تلقائيا</li>
@@ -212,13 +232,30 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px;text-align:center}
       <tr><td>الغيابات والعقوبات والوثائق الإدارية</td><td><span class="n">—</span></td><td><span class="y m">✓</span></td></tr>
       <tr><td>تحليل النتائج</td><td><span class="y t">✓</span></td><td><span class="y m">✓</span></td></tr>
       <tr><td>نجوم المؤسسة، لوحة الشرف، المسابقات</td><td><span class="y t">✓</span></td><td><span class="y m">✓</span></td></tr>
+      <tr><td>السعر (لكل جهاز)</td><td><b>2000 دج</b></td><td><b>2000 دج</b></td></tr>
       <tr><td>التحديث التلقائي — العمل دون إنترنت</td><td><span class="y t">✓</span></td><td><span class="y m">✓</span></td></tr>
     </tbody>
   </table></div>
 </div></section>
 
+<section id="price"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">السعر والتفعيل</span><h2 class="h2">ترخيص واحد لكل جهاز</h2><p class="sub">دفعة واحدة تشمل كل التحديثات. كل برنامج يُفعَّل برمز خاص به مرتبط بجهازك.</p></div>
+  <div class="pay-grid">
+    <div class="pcard reveal" style="--c:var(--gold2)"><div class="pn"><img src="assets/img/tanqit.png" alt="">تنقيط برو</div><div class="amt">2000 <small>دج</small></div><p class="per">لكل جهاز — تحديثات مجانية</p><div class="code">رمز الترخيص: <bdi dir="ltr">TP-XXXX-XXXX-XXXX-XXXX</bdi></div></div>
+    <div class="pcard reveal" style="--c:var(--e5)"><div class="pn"><img src="assets/img/maslaha.png" alt="">مصلحة برو</div><div class="amt">2000 <small>دج</small></div><p class="per">لكل جهاز — تحديثات مجانية</p><div class="code">رمز الترخيص: <bdi dir="ltr">MP-XXXX-XXXX-XXXX-XXXX</bdi></div></div>
+    <div class="pcard pinfo reveal" style="--c:var(--cu)">
+      <ol class="steps3">
+        <li><b>ثبّت البرنامج وشغّله</b>تظهر نافذة التفعيل وفيها «رمز الجهاز».</li>
+        <li><b>ادفع وأرسل طلب التفعيل</b>من نافذة التفعيل عبر تلغرام أو واتساب أو البريد.</li>
+        <li><b>فعّل البرنامج</b>الصق رمز الترخيص أو اسحب ملف التفعيل <bdi dir="ltr">.lic</bdi>.</li>
+      </ol>
+      <div class="rip-box"><span class="lbl">الدفع عبر بريدي موب — RIP</span><button type="button" class="copy-rip">نسخ</button><span class="num">00799999002058843442</span></div>
+    </div>
+  </div>
+</div></section>
+
 <section id="apps"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">مشترك بين البرنامجين</span><h2 class="h2">تطبيقات العرض والتكريم</h2><p class="sub">في مصلحة برو يُجلب المتفوقون تلقائيا من النتائج: حسب الإجازة ومرتبين من الأعلى إلى الأدنى، مع صورة افتراضية لكل تلميذ وتلميذة.</p></div>
+  <div class="head reveal"><span class="eyebrow">مشترك بين البرنامجين</span><h2 class="h2">تطبيقات العرض والتكريم</h2><p class="sub">في مصلحة برو يُجلب المتفوقون تلقائيا من النتائج: حسب الإجازة ومرتبين من الأعلى إلى الأدنى، مع صورة التلميذ إن رُفعت، أو صورة افتراضية لكل تلميذ وتلميذة.</p></div>
   <div class="apps">
     <div class="app reveal" style="--c:var(--gold2)"><div class="ic"><svg class="i"><use href="#i-star"/></svg></div><h3>نجوم المؤسسة</h3><p>لوحة A4 لبطاقات المتفوقين بتصاميم متعددة، مع الشهادات وتصدير الصورة والفيديو.</p>
       <div class="stars"><img src="assets/img/student-boy.jpg" alt=""><img src="assets/img/student-girl.jpg" alt=""><img src="assets/img/student-boy.jpg" alt=""><img src="assets/img/student-girl.jpg" alt=""></div></div>
@@ -227,7 +264,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px;text-align:center}
     <div class="app reveal" style="--c:#2f7de1"><div class="ic"><svg class="i"><use href="#i-bulb"/></svg></div><h3>برنامج المسابقات</h3><p>مسابقة ثقافية بين أقسام السنة الرابعة: أفضل التلاميذ من كل قسم يشكّلون فريقه بالعدد الذي تختاره.</p>
       <div class="stars"><img src="assets/img/student-boy.jpg" alt=""><img src="assets/img/student-boy.jpg" alt=""><span style="margin:0 10px;align-self:center;font-weight:900;color:var(--muted)">VS</span><img src="assets/img/student-girl.jpg" alt=""><img src="assets/img/student-girl.jpg" alt=""></div></div>
   </div>
-  <p class="note">الصورة الافتراضية تُختار تلقائيا حسب جنس التلميذ، ويمكن استبدالها بصورته الحقيقية في أي وقت.</p>
+  <p class="note">ارفع صور التلاميذ والأساتذة في البرنامج فتظهر تلقائيا في البطاقات وتطبيقات التكريم؛ وإلا تُختار صورة افتراضية حسب الجنس.</p>
 
   <div class="final reveal" id="contact">
     <h2>برنامجان… مؤسسة أكثر تنظيما</h2>
@@ -235,6 +272,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px;text-align:center}
     <div class="contact">
       <a href="https://t.me/hbouzourdaz" target="_blank" rel="noopener"><svg class="i"><use href="#i-tg"/></svg>تيليغرام</a>
       <a href="https://wa.me/213549523594" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>واتساب</a>
+      <a href="mailto:hbouzourdaz@gmail.com"><svg class="i"><use href="#i-out"/></svg>البريد الإلكتروني</a>
       <a href="https://tanqitpro.vercel.app" target="_blank" rel="noopener"><svg class="i"><use href="#i-out"/></svg>tanqitpro.vercel.app</a>
       <a href="https://hbouzourdaz.github.io/maslaha-pro-releases/" target="_blank" rel="noopener"><svg class="i"><use href="#i-out"/></svg>موقع مصلحة برو</a>
     </div>
@@ -246,6 +284,8 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px;text-align:center}
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
+(() => { const nav = document.querySelector('.nav'), b = document.getElementById('menuBtn'); b.onclick = () => nav.classList.toggle('open'); nav.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open'))); })();
+document.querySelectorAll('.copy-rip').forEach((b) => b.onclick = async () => { const n = b.parentNode.querySelector('.num').textContent.trim(); try { await navigator.clipboard.writeText(n); } catch (e) { const r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector('.num')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); } b.textContent = 'تم النسخ ✓'; setTimeout(() => { b.textContent = 'نسخ'; }, 1600); });
 document.getElementById('theme').onclick = () => { const d = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = d ? 'dark' : ''; try { localStorage.setItem('ha-theme', d ? 'dark' : 'light'); } catch (e) {} };
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el)); } else document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
